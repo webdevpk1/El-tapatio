@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Tapatio Mexican Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --chili:    #C0392B;
+    --gold:     #D4A017;
+    --night:    #1A1008;
+    --corn:     #F5E6C0;
+    --clay:     #7B3F1F;
+    --white:    #FDFAF4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--night);
+    color: var(--corn);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(to bottom, rgba(26,16,8,.95), transparent);
+    backdrop-filter: blur(6px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--corn); text-decoration: none;
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+    opacity: .75; transition: opacity .2s, color .2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 60% 40%, #3d1a0a 0%, var(--night) 70%);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(192,57,43,.18) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(212,160,23,.12) 0%, transparent 45%);
+  }
+  /* Decorative chili pepper SVG pattern */
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='2' fill='%23D4A017'/%3E%3C/svg%3E");
+    background-size: 40px 40px;
+  }
+  .hero-content { position: relative; text-align: center; padding: 2rem; }
+  .hero-eyebrow {
+    font-size: .75rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem; opacity: .9;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 13vw, 10rem);
+    line-height: .92;
+    color: var(--white);
+    letter-spacing: .04em;
+    margin-bottom: .3rem;
+  }
+  .hero-title span { color: var(--chili); }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--gold);
+    margin: 1rem 0 2.4rem;
+    opacity: .9;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--chili); color: var(--white);
+    border: none; padding: .85rem 2.2rem;
+    font-family: 'Inter', sans-serif; font-size: .82rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background .25s, transform .2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: #a93226; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--corn);
+    border: 1px solid rgba(245,230,192,.35);
+    padding: .85rem 2.2rem;
+    font-family: 'Inter', sans-serif; font-size: .82rem;
+    letter-spacing: .12em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: border-color .25s, color .25s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-rating {
+    margin-top: 3rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: .1em; }
+  .rating-text { font-size: .78rem; opacity: .6; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ── ABOUT STRIP ── */
+  .strip {
+    background: var(--chili);
+    padding: 1rem 3rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    font-size: .78rem; letter-spacing: .15em; text-transform: uppercase;
+    color: rgba(255,255,255,.85);
+  }
+  .strip span { display: flex; align-items: center; gap: .5rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .7rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--chili); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1; color: var(--white); margin-bottom: 1.4rem;
+    letter-spacing: .04em;
+  }
+  .section-body { max-width: 600px; opacity: .72; line-height: 1.8; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: linear-gradient(135deg, #2c1408, #1a1008);
+    border: 1px solid rgba(212,160,23,.2);
+    padding: 2.5rem;
+    border-radius: 2px;
+  }
+  .about-card p { opacity: .72; line-height: 1.9; font-size: .95rem; }
+  .stat-row {
+    display: flex; gap: 2rem; margin-top: 2rem; padding-top: 2rem;
+    border-top: 1px solid rgba(212,160,23,.2);
+    flex-wrap: wrap;
+  }
+  .stat { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--gold); line-height: 1;
+  }
+  .stat-lbl {
+    font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; opacity: .55;
+    margin-top: .2rem;
+  }
+
+  /* ── MENU HIGHLIGHTS ── */
+  .menu-section { background: #120c04; }
+  .menu-section > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+  .menu-wrap { padding: 7rem 3rem; max-width: 1100px; margin: 0 auto; }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .menu-card {
+    border: 1px solid rgba(212,160,23,.15);
+    padding: 2rem;
+    position: relative;
+    transition: border-color .25s, transform .25s;
+    background: rgba(255,255,255,.02);
+  }
+  .menu-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .menu-card-emoji { font-size: 2rem; margin-bottom: 1rem; }
+  .menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); margin-bottom: .5rem;
+  }
+  .menu-card p { font-size: .88rem; opacity: .62; line-height: 1.7; }
+  .menu-tag {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--chili); color: var(--white);
+    font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+    padding: .25rem .6rem;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .review-card {
+    padding: 2rem;
+    border-left: 3px solid var(--chili);
+    background: rgba(255,255,255,.025);
+  }
+  .review-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: .95rem; line-height: 1.8; opacity: .8;
+    margin-bottom: 1rem;
+  }
+  .review-author { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+
+  /* ── HOURS & CONTACT ── */
+  .info-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; margin-top: 3rem;
+  }
+  @media (max-width: 650px) { .info-grid { grid-template-columns: 1fr; } }
+  .info-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: .06em;
+    color: var(--white); margin-bottom: 1.2rem;
+  }
+  .hours-list { list-style: none; }
+  .hours-list li {
+    display: flex; justify-content: space-between;
+    padding: .5rem 0;
+    border-bottom: 1px solid rgba(245,230,192,.08);
+    font-size: .88rem; opacity: .72;
+  }
+  .hours-list .day { opacity: .5; }
+  .closed { color: var(--chili); opacity: 1 !important; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: .8rem;
+    margin-bottom: 1.2rem; font-size: .9rem; opacity: .72;
+  }
+  .contact-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e0805;
+    padding: 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(212,160,23,.1);
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; color: var(--gold); letter-spacing: .1em;
+  }
+  .footer-copy { font-size: .75rem; opacity: .35; letter-spacing: .08em; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--chili);
+    margin: 1.2rem 0 2rem;
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .strip { gap: 1.2rem; padding: .8rem 1.5rem; font-size: .7rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">El Tapatio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content reveal">
+    <p class="hero-eyebrow">Authentic Mexican Cuisine · Monticello, Indiana</p>
+    <h1 class="hero-title">EL<br/><span>TAPATIO</span></h1>
+    <p class="hero-subtitle">Bold flavors. Generous portions. Family heart.</p>
+    <div class="hero-actions">
+      <a href="tel:+15748083939" class="btn-primary">Call to Order</a>
+      <a href="#menu" class="btn-outline">See Menu Highlights</a>
+    </div>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text">4.7 · 378 reviews on Google</span>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <span>🌮 Authentic Mexican</span>
+  <span>📍 1407 N Main St, Monticello, IN</span>
+  <span>📞 (574) 808-3939</span>
+  <span>💵 Budget-Friendly Prices</span>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">More Than A Meal</h2>
+      <div class="divider"></div>
+      <p class="section-body">At El Tapatio, we bring the warmth and richness of authentic Mexican cooking straight to the heart of Monticello. Every dish is made with care — from our house-made salsa and fresh chips to our signature cast-iron fajitas. We believe great food should be generous, flavorful, and welcoming to everyone.</p>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-card">
+        <p>"The portion sizes are phenomenal for the price. The burrito tapatio is massive — I can only eat half in one sitting. The cast-iron fajitas arrive still sizzling right at your table."</p>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-num">4.7</div>
+            <div class="stat-lbl">Google Rating</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">378</div>
+            <div class="stat-lbl">Happy Customers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">$</div>
+            <div class="stat-lbl">Budget Friendly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU HIGHLIGHTS -->
+<div class="menu-section">
+  <div class="menu-wrap" id="menu">
+    <div class="reveal">
+      <p class="section-label">Our Favorites</p>
+      <h2 class="section-title">Menu Highlights</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🌯</div>
+        <div class="menu-tag">Fan Favorite</div>
+        <h3>Burrito Tapatio</h3>
+        <p>Our signature burrito — massive, stuffed, and loaded with flavor. So big, most guests take half home for later.</p>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🥩</div>
+        <h3>Beef Fajitas</h3>
+        <p>Arrived sizzling hot in a cast-iron pan with a wooden tray underneath. A true tableside experience that smells as good as it tastes.</p>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍤</div>
+        <h3>Shrimp & Rice</h3>
+        <p>A generous plate of perfectly seasoned shrimp over rice, served with beans — guaranteed to leave you full with leftovers.</p>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🥑</div>
+        <div class="menu-tag">Best Value</div>
+        <h3>Giant Guacamole</h3>
+        <p>A huge bowl of fresh guacamole for just $5. Made in-house and served with our hot, crispy chips.</p>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🌮</div>
+        <h3>Chicken Chimichanga</h3>
+        <p>Golden, crispy, and incredibly filling. Tender chicken wrapped and fried to perfection, served with rice and beans.</p>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-emoji">🍚</div>
+        <h3>Arroz con Pollo</h3>
+        <p>Comforting and hearty. Tender chicken over seasoned rice, a classic done right. Tastes like home.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">Guest Reviews</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <p class="review-text">"Low prices, big portions, great food. Very friendly staff. Parking hidden in the back. 5/5."</p>
+      <div class="review-author">Google Review ★★★★★</div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-text">"The chips are hot, fresh, and crispy. Servers always check up on us, refill water, and bring more chips. The portion size here is amazing for the price."</p>
+      <div class="review-author">Google Review ★★★★★</div>
+    </div>
+    <div class="review-card reveal">
+      <p class="review-text">"Great lunch at El Tapatio. Every single thing was delicious. Giant bowl of guacamole for $5. Our server was friendly and fast. Will definitely be back."</p>
+      <div class="review-author">Google Review ★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT / HOURS -->
+<section id="visit" style="padding-top:0;">
+  <div class="reveal">
+    <p class="section-label">Come Find Us</p>
+    <h2 class="section-title">Hours & Location</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="info-grid">
+    <div class="info-box reveal">
+      <h3>Opening Hours</h3>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span class="closed">Closed</span></li>
+        <li><span class="day">Tuesday</span><span>11:00 AM – 8:00 PM</span></li>
+        <li><span class="day">Wednesday</span><span>11:00 AM – 8:00 PM</span></li>
+        <li><span class="day">Thursday</span><span>11:00 AM – 8:00 PM</span></li>
+        <li><span class="day">Friday</span><span>11:00 AM – 8:30 PM</span></li>
+        <li><span class="day">Saturday</span><span>11:00 AM – 8:30 PM</span></li>
+        <li><span class="day">Sunday</span><span class="closed">Closed</span></li>
+      </ul>
+    </div>
+    <div class="info-box reveal">
+      <h3>Find Us</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span>1407 N Main St<br/>Monticello, IN 47960</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <a href="tel:+15748083939" style="color:inherit;">(574) 808-3939</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🚗</span>
+        <span>Parking available in front and hidden lot behind the restaurant.</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">💳</span>
+        <span>Walk-ins welcome · Family-friendly · Dine-in & takeout</span>
+      </div>
+      <a href="tel:+15748083939" class="btn-primary" style="display:inline-block; margin-top:1.5rem;">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">El Tapatio</div>
+  <div class="footer-copy">© 2026 El Tapatio Mexican Restaurant · Monticello, Indiana</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
